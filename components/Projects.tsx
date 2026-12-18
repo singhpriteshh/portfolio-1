@@ -39,11 +39,22 @@ export default function Projects() {
                   <motion.div initial={{ height: 0, opacity: 0 }} animate={{ height: "auto", opacity: 1 }} exit={{ height: 0, opacity: 0 }}
                     transition={{ duration: 0.55, ease: [0.22, 1, 0.36, 1] }} className="overflow-hidden">
                     <div className="grid gap-10 pb-12 lg:grid-cols-[1fr_1.3fr]">
-                      <div className="relative flex aspect-[4/3] flex-col justify-between overflow-hidden rounded-3xl p-8"
-                        style={{ background: `linear-gradient(135deg, ${pr.from}, ${pr.to})` }}>
-                        <span className="text-xs font-bold uppercase tracking-widest text-white/80">{pr.type}</span>
-                        <span className="text-5xl font-bold leading-none tracking-tighter text-white">{pr.title}</span>
-                      </div>
+                      {pr.image ? (
+                        <div className="self-start overflow-hidden rounded-2xl border border-white/10 bg-[#111] shadow-2xl">
+                          <div className="flex items-center gap-2 border-b border-white/10 px-4 py-3">
+                            <span className="h-2.5 w-2.5 rounded-full bg-[#ff5f57]" /><span className="h-2.5 w-2.5 rounded-full bg-[#febc2e]" /><span className="h-2.5 w-2.5 rounded-full bg-[#28c840]" />
+                            <span className="ml-3 truncate rounded-md bg-white/5 px-3 py-1 text-xs text-white/40">{pr.href.replace(/^https?:\/\//, "").replace(/\/$/, "")}</span>
+                          </div>
+                          {/* eslint-disable-next-line @next/next/no-img-element */}
+                          <img src={pr.image} alt={`${pr.title} screenshot`} loading="lazy" className="block aspect-[16/10] w-full object-cover object-top" />
+                        </div>
+                      ) : (
+                        <div className="relative flex aspect-[4/3] flex-col justify-between overflow-hidden rounded-3xl p-8"
+                          style={{ background: `linear-gradient(135deg, ${pr.from}, ${pr.to})` }}>
+                          <span className="text-xs font-bold uppercase tracking-widest text-white/80">{pr.type}</span>
+                          <span className="text-5xl font-bold leading-none tracking-tighter text-white">{pr.title}</span>
+                        </div>
+                      )}
                       <div className="space-y-8">
                         <div className="grid gap-8 md:grid-cols-2">
                           <div><p className="mb-2 text-xs uppercase tracking-widest text-accent">The problem</p><p className="leading-relaxed text-white/65">{pr.problem}</p></div>
