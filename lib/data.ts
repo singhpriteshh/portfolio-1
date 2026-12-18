@@ -113,6 +113,18 @@ export const PROJECTS = [
     from: "#FF6FAE",
     to: "#4a1030",
   },
+  {
+    title: "Service Visit Manager",
+    type: "Client work · Field service",
+    blurb: "Secure web app for a service company to log customer site visits and produce PDF reports.",
+    problem: "A field-service team was tracking customer visits, equipment details and the work done on site in scattered notes — hard to search and slow to turn into a report for the customer.",
+    solution: "A full-stack app where staff log in, record each visit (customer, equipment, part and order numbers, planned vs. performed activity, status), then browse the records and export a professional PDF report with a signature.",
+    highlights: ["Secure login with email-based password reset", "Structured visit records, searchable and filterable", "One-click PDF reports with signature and rich-text notes"],
+    stack: ["React", "Redux", "Node.js", "Express", "MongoDB", "Docker"],
+    href: "",
+    from: "#2DD4BF",
+    to: "#053b36",
+  },
 ];
 
 export const SERVICES = [

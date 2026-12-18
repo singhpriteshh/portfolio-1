@@ -54,10 +54,16 @@ export default function Projects() {
                         </ul>
                         <div className="flex flex-wrap items-center justify-between gap-4 border-t border-white/10 pt-6">
                           <div className="flex flex-wrap gap-2">{pr.stack.map((t) => <span key={t} className="rounded-full border border-white/15 px-3 py-1 text-xs uppercase tracking-wider text-white/60">{t}</span>)}</div>
-                          <a href={pr.href} target="_blank" rel="noopener noreferrer" data-cursor="Visit"
-                            className="inline-flex items-center gap-2 rounded-full bg-white px-6 py-3 text-sm font-bold text-black transition-colors hover:bg-accent">
-                            View live <ArrowUpRight className="h-4 w-4" />
-                          </a>
+                          {pr.href ? (
+                            <a href={pr.href} target="_blank" rel="noopener noreferrer" data-cursor="Visit"
+                              className="inline-flex items-center gap-2 rounded-full bg-white px-6 py-3 text-sm font-bold text-black transition-colors hover:bg-accent">
+                              View live <ArrowUpRight className="h-4 w-4" />
+                            </a>
+                          ) : (
+                            <span className="inline-flex items-center gap-2 rounded-full border border-white/15 px-6 py-3 text-sm text-white/60">
+                              Private client tool · demo on request
+                            </span>
+                          )}
                         </div>
                       </div>
                     </div>
