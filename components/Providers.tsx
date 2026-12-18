@@ -3,7 +3,7 @@ import { useEffect, useState } from "react";
 import Lenis from "lenis";
 import { AnimatePresence, motion, useScroll } from "framer-motion";
 import Cursor from "./Cursor";
-import { ProgressRing, SideIndex, Spotlight } from "./Chrome";
+import { ProgressRing, Spotlight } from "./Chrome";
 
 function Preloader({ onDone }: { onDone: () => void }) {
   const [n, setN] = useState(0);
@@ -49,7 +49,6 @@ export default function Providers({ children }: { children: React.ReactNode }) {
       <Cursor />
       <div data-ready={!loading} className="relative">
         <Spotlight />
-        <SideIndex />
         <ProgressRing progress={scrollYProgress} />
         <div className="relative z-10">{children}</div>
       </div>

@@ -10,21 +10,29 @@ import Magnetic from "./Magnetic";
 export default function Contact() {
   const form = useRef<HTMLFormElement>(null);
   const [status, setStatus] = useState<"idle" | "sending" | "sent" | "error">("idle");
+  const [errorMsg, setErrorMsg] = useState("");
 
   const send = async (e: React.FormEvent) => {
     e.preventDefault();
     if (!form.current) return;
+    const serviceId = process.env.NEXT_PUBLIC_EMAILJS_SERVICE_ID;
+    const templateId = process.env.NEXT_PUBLIC_EMAILJS_TEMPLATE_ID;
+    const publicKey = process.env.NEXT_PUBLIC_EMAILJS_PUBLIC_KEY;
+    if (!serviceId || !templateId || !publicKey) {
+      console.error("EmailJS env vars missing: set NEXT_PUBLIC_EMAILJS_SERVICE_ID / TEMPLATE_ID / PUBLIC_KEY and redeploy.");
+      setErrorMsg("The form isn't connected yet. Please reach me via the links on the right.");
+      setStatus("error");
+      return;
+    }
     setStatus("sending");
     try {
-      await emailjs.sendForm(
-        process.env.NEXT_PUBLIC_EMAILJS_SERVICE_ID!,
-        process.env.NEXT_PUBLIC_EMAILJS_TEMPLATE_ID!,
-        form.current,
-        { publicKey: process.env.NEXT_PUBLIC_EMAILJS_PUBLIC_KEY },
-      );
+      await emailjs.sendForm(serviceId, templateId, form.current, { publicKey });
       setStatus("sent");
       form.current.reset();
-    } catch {
+    } catch (err) {
+      const detail = (err as { text?: string })?.text ?? String(err);
+      console.error("EmailJS send failed:", detail);
+      setErrorMsg("Couldn't send your message. Please try again or contact me via the links on the right.");
       setStatus("error");
     }
   };
@@ -58,7 +66,7 @@ export default function Contact() {
           </Magnetic>
           <p role="status" className="h-5 text-sm text-white/50">
             {status === "sent" && "Thanks — message sent!"}
-            {status === "error" && "Couldn't send. Check your EmailJS keys (.env.example)."}
+            {status === "error" && errorMsg}
           </p>
         </motion.form>
 
@@ -76,7 +84,6 @@ export default function Contact() {
 
       <footer className="mt-32 flex flex-col items-center justify-between gap-4 border-t border-white/10 py-8 text-sm text-white/40 md:flex-row">
         <p>© {new Date().getFullYear()} {PROFILE.name}. Built with Next.js.</p>
-        <a href="#top" className="transition-colors hover:text-white">Back to top ↑</a>
       </footer>
     </section>
   );
