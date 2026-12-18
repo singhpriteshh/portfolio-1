@@ -6,15 +6,20 @@ import { ArrowUpRight } from "lucide-react";
 import { PROFILE } from "@/lib/data";
 import { SplitHeading } from "./Reveal";
 import Magnetic from "./Magnetic";
+import Select from "./Select";
+
+const PROJECT_TYPES = ["Web application", "Website / e-commerce", "Mobile app", "API / backend", "AI feature", "Something else"];
 
 export default function Contact() {
   const form = useRef<HTMLFormElement>(null);
   const [status, setStatus] = useState<"idle" | "sending" | "sent" | "error">("idle");
   const [errorMsg, setErrorMsg] = useState("");
+  const [type, setType] = useState("");
 
   const send = async (e: React.FormEvent) => {
     e.preventDefault();
     if (!form.current) return;
+    if (!type) { setErrorMsg("Please choose what you need."); setStatus("error"); return; }
     const serviceId = process.env.NEXT_PUBLIC_EMAILJS_SERVICE_ID;
     const templateId = process.env.NEXT_PUBLIC_EMAILJS_TEMPLATE_ID;
     const publicKey = process.env.NEXT_PUBLIC_EMAILJS_PUBLIC_KEY;
@@ -29,6 +34,7 @@ export default function Contact() {
       await emailjs.sendForm(serviceId, templateId, form.current, { publicKey });
       setStatus("sent");
       form.current.reset();
+      setType("");
     } catch (err) {
       const detail = (err as { text?: string })?.text ?? String(err);
       console.error("EmailJS send failed:", detail);
@@ -48,15 +54,7 @@ export default function Contact() {
         <motion.form ref={form} onSubmit={send} initial={{ opacity: 0, y: 40 }} whileInView={{ opacity: 1, y: 0 }} viewport={{ once: true }} className="space-y-8">
           <input name="name" required placeholder="Your name" className={input} />
           <input name="email" required type="email" placeholder="Your email" className={input} />
-          <select name="project_type" defaultValue="" required className={`${input} appearance-none bg-[#0a0a0a] ${"text-white/80"}`}>
-            <option value="" disabled>What do you need?</option>
-            <option>Web application</option>
-            <option>Website / e-commerce</option>
-            <option>Mobile app</option>
-            <option>API / backend</option>
-            <option>AI feature</option>
-            <option>Something else</option>
-          </select>
+          <Select name="project_type" options={PROJECT_TYPES} placeholder="What do you need?" value={type} onChange={(v) => { setType(v); if (status === "error") setStatus("idle"); }} invalid={status === "error" && !type} />
           <textarea name="message" required rows={4} placeholder="Describe your project, goals and timeline" className={`${input} resize-none`} />
           <Magnetic>
             <button type="submit" disabled={status === "sending"} data-cursor="Send"

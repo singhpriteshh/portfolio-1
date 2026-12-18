@@ -89,6 +89,30 @@ export const PROJECTS = [
     from: "#00C2FF",
     to: "#003a4d",
   },
+  {
+    title: "Artworld",
+    type: "E-commerce · MERN",
+    blurb: "Full-stack online store for art, with payments and an admin panel.",
+    problem: "Selling art online needs more than a product list — customers need accounts, a smooth cart and secure payment, and the owner needs to manage it all.",
+    solution: "A full-stack store where customers can browse and filter products, sign in, add to cart, pay online with Razorpay and view past orders, plus an admin panel to manage products and orders.",
+    highlights: ["User accounts, cart and order history", "Razorpay online payments", "Admin panel for products and orders"],
+    stack: ["React", "Redux", "Node.js", "Express", "MongoDB", "Razorpay"],
+    href: "https://artworld-1.onrender.com",
+    from: "#F5B700",
+    to: "#5c3a00",
+  },
+  {
+    title: "Shaadi Gallery",
+    type: "Photo gallery · AI search",
+    blurb: "Wedding photo gallery where guests can find their own photos.",
+    problem: "After a big event, guests have hundreds of photos to scroll through just to find the few they appear in.",
+    solution: "A fast, event-based gallery with a lightbox and a \"find my photos\" feature that uses face matching, so each guest can see their own pictures in seconds.",
+    highlights: ["Event-wise galleries with a smooth lightbox", "Face-matching \"Find me\" photo search", "Live and in use"],
+    stack: ["Next.js", "TypeScript", "Framer Motion", "Face recognition"],
+    href: "https://shaadi-gallery.vercel.app",
+    from: "#FF6FAE",
+    to: "#4a1030",
+  },
 ];
 
 export const SERVICES = [
