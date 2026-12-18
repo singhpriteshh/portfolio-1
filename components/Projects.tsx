@@ -48,6 +48,14 @@ export default function Projects() {
                           {/* eslint-disable-next-line @next/next/no-img-element */}
                           <img src={pr.image} alt={`${pr.title} screenshot`} loading="lazy" className="block aspect-[16/10] w-full object-cover object-top" />
                         </div>
+                      ) : pr.cover ? (
+                        <div className="relative self-start overflow-hidden rounded-3xl">
+                          {/* eslint-disable-next-line @next/next/no-img-element */}
+                          <img src={pr.cover} alt={`${pr.title} — illustrative photo`} loading="lazy" className="block aspect-[4/3] w-full object-cover" />
+                          <div className="absolute inset-0 bg-gradient-to-t from-black/70 via-transparent to-transparent" />
+                          <span className="absolute bottom-5 left-6 text-3xl font-bold tracking-tighter text-white">{pr.title}</span>
+                          <span className="absolute right-4 top-4 rounded-full bg-black/50 px-3 py-1 text-[10px] uppercase tracking-widest text-white/70 backdrop-blur">Illustrative photo</span>
+                        </div>
                       ) : (
                         <div className="relative flex aspect-[4/3] flex-col justify-between overflow-hidden rounded-3xl p-8"
                           style={{ background: `linear-gradient(135deg, ${pr.from}, ${pr.to})` }}>
