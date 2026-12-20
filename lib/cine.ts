@@ -7,10 +7,10 @@ import { PROJECTS, PROFILE, EXPERIENCE } from "./data";
 export const ME = {
   first: "Pritesh",
   name: PROFILE.name,
-  role: ["Full-stack &", "Software Engineer"] as [string, string],
+  role: ["Full-stack &", "AI Engineer"] as [string, string],
   portrait: "/images/portrait.webp",
-  portraitTransparent: true, 
-  email: "" as string, // e.g. "you@domain.com" — shows the copy-email pill
+  portraitTransparent: true,
+  email: "singhpritesh7599@gmail.com" as string, // shows the copy-email pill
   resume: "" as string, // e.g. "/resume.pdf" — adds the Resume links
   github: "https://github.com/singhpriteshh",
   linkedin: "https://www.linkedin.com/in/singhpriteshh/",
@@ -29,26 +29,27 @@ export const MENU = [
 
 export const WHY = {
   title: ["Code that earns ", "real results"] as const,
-  sentence: "Clear scope, clean code and products people actually use.",
+  sentence: "AI-powered platforms and real-time systems, shipped to production and built to scale.",
   counters: [
     { value: 2, suffix: "+", label: "Years building products" },
-    { value: 15, suffix: "+", label: "Projects shipped" },
-    { value: 5, suffix: "+", label: "Clients worldwide" },
-    { value: null as number | null, suffix: "", label: "CGPA — add yours" },
-  ],
+    { value: 35, suffix: "", label: "REST APIs in one client platform" },
+    { value: 6, suffix: "", label: "AI agents orchestrated in one product" },
+    { value: 3, suffix: "", label: "Projects on automated CI/CD" },
+  ] as { value: number | null; suffix: string; label: string }[],
 };
 
 export const ABOUT = {
   statement: ["I turn ", "messy ideas", " into calm, dependable products."] as const,
-  paragraph: PROFILE.about,
-  caption: "Pritesh Singh",
+  paragraph:
+    "I'm a full-stack engineer who builds AI-powered platforms, real-time distributed systems and LLM-integrated apps. Multi-agent architectures, queues and scalable backends with FastAPI, React, PostgreSQL, Redis and AWS — and I'm going deeper into agentic workflows and autonomous AI systems.",
+  caption: "Priteshkumar Singh",
   facts: [
-    { k: "Based in", v: null as string | null },
-    { k: "Studying", v: null as string | null },
-    { k: "Batch", v: null as string | null },
-    { k: "CGPA", v: null as string | null },
-    { k: "Currently", v: "F(x) Data Labs" as string | null },
-    { k: "Focus", v: "Full-stack products" as string | null },
+    { k: "Currently", v: "Full Stack Engineer, Fxis.ai" as string | null },
+    { k: "Education", v: "B.E. Computer Engineering (GTU)" as string | null },
+    { k: "Batch", v: "2025" as string | null },
+    { k: "Focus", v: "Agentic AI & backend systems" as string | null },
+    { k: "Core stack", v: "FastAPI · React · PostgreSQL" as string | null },
+    { k: "Ships with", v: "Docker · AWS · GitHub Actions" as string | null },
   ],
 };
 
@@ -67,24 +68,33 @@ export const CORE = [
 
 export type Tone = 0 | 1 | 2; // 0 black, 1 blue, 2 white
 export const SKILLS: { label: string; tone: Tone }[] = [
-  ...["Node.js", "Express", "FastAPI", "MongoDB", "PostgreSQL", "Redis", "Mongoose", "Docker"].map((label) => ({ label, tone: 0 as Tone })),
-  ...["TypeScript", "React", "Next.js", "Redux", "Tailwind", "Figma"].map((label) => ({ label, tone: 1 as Tone })),
-  ...["Git", "GitHub", "AWS", "Nginx", "Vercel", "Stripe", "Postman", "Jira", "Notion", "Railway"].map((label) => ({ label, tone: 2 as Tone })),
+  ...["FastAPI", "Node.js", "Express", "PostgreSQL", "MongoDB", "MySQL", "Redis", "SQLAlchemy", "WebSockets", "Docker"].map((label) => ({ label, tone: 0 as Tone })),
+  ...["React", "TypeScript", "JavaScript", "Next.js", "Redux", "React Native", "Tailwind", "Bootstrap"].map((label) => ({ label, tone: 1 as Tone })),
+  ...["Git", "GitHub", "CI/CD", "AWS", "Nginx", "Linux", "Postman", "Vercel", "JWT", "OAuth", "Stripe"].map((label) => ({ label, tone: 2 as Tone })),
 ];
 
-// Journey: dial runs 2023 → 2027
-export const DIAL = { from: 2023, to: 2027 };
+// Journey: dial runs 2021 → 2027
+export const DIAL = { from: 2021, to: 2027 };
 const monthFrac = (y: number, m: number) => y + (m - 1) / 12;
 export const MILESTONES = [
-  { when: monthFrac(2023, 3), period: "Mar 2023 — Dec 2024", title: "Software Engineer", place: "Ecell-SIT", line: EXPERIENCE[2].description, year: "2023" },
-  { when: monthFrac(2024, 6), period: "Jun 2024 — Dec 2025", title: "Product & engineering", place: "Infolabz Pvt. Ltd.", line: EXPERIENCE[1].description, year: "2024" },
-  { when: monthFrac(2025, 1), period: "Jan 2025 — Present", title: "Leading full-stack", place: "F(x) Data Labs Pvt. Ltd.", line: EXPERIENCE[0].description, year: "2025" },
-  { when: 2026.95, period: "What's next", title: "Bigger products, calmer code", place: "Open for freelance projects", line: "Taking on a few new projects. If you have an idea, let's build it.", year: "Next" },
+  { when: monthFrac(2021, 10), period: "Oct 2021 — Apr 2025", title: "B.E. Computer Engineering", place: "Saffrony Institute of Technology (GTU)", line: "Bachelor of Engineering in Computer Engineering, where the full-stack habit started.", year: "2021" },
+  { when: monthFrac(2025, 1), period: "Jan 2025 — Present", title: "Full Stack Engineer", place: "Fxis.ai", line: "Agentic AI platform with queued multi-worker orchestration, real-time brand tracking, and CI/CD that cut releases from ~45 minutes to under 10.", year: "2025" },
+  { when: monthFrac(2025, 12), period: "Dec 2025 — Present", title: "We Create Wonders (WCW)", place: "Client platform", line: "50+ data models, 35 REST APIs and a 17-stage review workflow, with real-time chat and 9 role-based dashboards.", year: "2025" },
+  { when: 2026.95, period: "What's next", title: "Backend-heavy, AI-first", place: "Agentic workflows and autonomous systems", line: "Going deeper into agentic AI, and taking on a few new projects. If you have an idea, let's build it.", year: "Next" },
 ];
 
 export const ACHIEVEMENTS = [
-  { value: 15, suffix: "+", caption: "Projects shipped", sub: "Web apps, stores and tools — live today" },
-  { value: 5, suffix: "+", caption: "Clients worldwide", sub: "Startups and businesses I've built for" },
-  { value: 2, suffix: "+", caption: "Years building", sub: "Full-stack, from first commit to launch" },
+  { prefix: "", value: 50, suffix: "+", caption: "Data models", sub: "One client platform: WCW, with 35 REST APIs" },
+  { prefix: "", value: 6, suffix: "", caption: "AI agents, one platform", sub: "Async queues, retries and health monitoring" },
+  { prefix: "<", value: 10, suffix: "m", caption: "Deploy time, down from ~45 min", sub: "GitHub Actions CI/CD across 3 production projects" },
+  { prefix: "", value: 9, suffix: "", caption: "Role-based dashboards", sub: "JWT, Google OAuth 2.0 and granular RBAC" },
+  { prefix: "", value: 17, suffix: "", caption: "Stage review workflow", sub: "Participants, reviewers and admins in sync" },
+  { prefix: "", value: 15, suffix: "+", caption: "Notification event types", sub: "Desktop, browser and Chrome extension" },
 ];
-export const CERTS: { name: string; issuer: string }[] = Array.from({ length: 8 }, () => ({ name: "", issuer: "" })); // fill from resume
+
+// Register shown beside the numbers: the paper trail (education)
+export const REGISTER = { title: "Education", rows: [
+  { name: "B.E. Computer Engineering", issuer: "Saffrony Institute (GTU) · 2021–25" },
+  { name: "Higher Secondary (XII)", issuer: "Shiv Hari English Medium School · 2020–21" },
+  { name: "Senior Secondary (X)", issuer: "Shiv Hari English Medium School · 2018–19" },
+] };

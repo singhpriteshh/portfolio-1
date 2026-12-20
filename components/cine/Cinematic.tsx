@@ -20,7 +20,7 @@ if (typeof window !== "undefined") gsap.registerPlugin(ScrollTrigger);
 
 // where inside each pinned story a menu link should land (fraction of the story)
 const JUMP: Record<string, [string, number]> = {
-  about: ["door", 0.8],
+  about: ["door", 0.84],
   work: ["studio", 0.02],
   projects: ["core", 0.02],
   skills: ["skills", 0.95],

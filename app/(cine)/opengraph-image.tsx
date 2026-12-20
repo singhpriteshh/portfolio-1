@@ -13,7 +13,7 @@ export default function Image() {
         </div>
         <div style={{ display: "flex", flexDirection: "column", fontSize: 132, lineHeight: 1, letterSpacing: -4 }}>
           <span>Full-stack &</span>
-          <span style={{ color: "#84afe5", fontStyle: "italic" }}>Software Engineer</span>
+          <span style={{ color: "#84afe5", fontStyle: "italic" }}>AI Engineer</span>
         </div>
         <div style={{ fontSize: 30, color: "#9a9ca3" }}>Selected work · Core projects · Skills · Journey</div>
       </div>

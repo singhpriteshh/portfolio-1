@@ -1,5 +1,6 @@
 "use client";
-import { ABOUT, ACHIEVEMENTS, CERTS, CORE, FILMS, ME, MILESTONES, SKILLS, WHY } from "@/lib/cine";
+import Contact from "./Contact";
+import { ABOUT, ACHIEVEMENTS, REGISTER, CORE, FILMS, ME, MILESTONES, SKILLS, WHY } from "@/lib/cine";
 
 /** Reduced-motion version: every section as plain, readable content. */
 export default function StaticView() {
@@ -42,17 +43,10 @@ export default function StaticView() {
       <section style={{ background: "var(--bg)" }}>
         <p className="c-label">Recognition</p>
         <h2>The numbers, and the <em>paper</em></h2>
-        <div className="grid3">{ACHIEVEMENTS.map((a) => <div className="card" key={a.caption}><h3>{a.value}{a.suffix}</h3><p>{a.caption}</p></div>)}</div>
-        {CERTS.some((c) => c.name) && <ul style={{ marginTop: 30 }}>{CERTS.filter((c) => c.name).map((c) => <li key={c.name}>{c.name} — {c.issuer}</li>)}</ul>}
+        <div className="grid3">{ACHIEVEMENTS.map((a) => <div className="card" key={a.caption}><h3>{a.prefix}{a.value}{a.suffix}</h3><p>{a.caption}</p></div>)}</div>
+        <ul style={{ marginTop: 30 }}>{REGISTER.rows.map((c) => <li key={c.name}>{c.name} — {c.issuer}</li>)}</ul>
       </section>
-      <section style={{ background: "var(--bg)", textAlign: "center" }}>
-        <p className="c-label" style={{ justifyContent: "center" }}>Contact</p>
-        <h2>Have an idea? Let&apos;s build it <em>calmly.</em></h2>
-        <p className="c-mono" style={{ display: "flex", gap: 24, justifyContent: "center" }}>
-          <a href={ME.github}>GitHub ↗</a><a href={ME.linkedin}>LinkedIn ↗</a>{ME.resume && <a href={ME.resume}>Resume ↗</a>}
-          {ME.email ? <a href={`mailto:${ME.email}`}>{ME.email}</a> : <a href="/freelance#contact">Start a project ↗</a>}
-        </p>
-      </section>
+      <Contact />
     </div>
   );
 }

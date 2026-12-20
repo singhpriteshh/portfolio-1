@@ -1,7 +1,7 @@
 "use client";
 import { useLayoutEffect, useRef, useState } from "react";
 import gsap from "gsap";
-import { ACHIEVEMENTS, CERTS } from "@/lib/cine";
+import { ACHIEVEMENTS, REGISTER } from "@/lib/cine";
 import { pinSection, storyTrigger } from "@/lib/cine-scroll";
 import Curve from "./Curve";
 
@@ -22,7 +22,7 @@ export default function Recognition() {
         const p = s.progress, n = ACHIEVEMENTS.length;
         setI((v) => { const k = Math.min(n - 1, Math.floor(p * n)); return k === v ? v : k; });
         setProg(Math.min(1, (p * n) % 1 || (p >= 1 ? 1 : 0)));
-        setFilled(Math.round(p * CERTS.length));
+        setFilled(Math.round(p * REGISTER.rows.length));
       } }) });
       pinSection("recog", root, inner.current!, STORY);
     }, sec);
@@ -32,7 +32,7 @@ export default function Recognition() {
   useLayoutEffect(() => {
     const el = numEl.current; if (!el) return;
     const o = { v: 0 }; const a = ACHIEVEMENTS[i];
-    const t = gsap.to(o, { v: a.value, duration: 1.1, ease: "power2.out", onUpdate: () => { el.textContent = `${Math.round(o.v)}${a.suffix}`; } });
+    const t = gsap.to(o, { v: a.value, duration: 1.1, ease: "power2.out", onUpdate: () => { el.textContent = `${a.prefix}${Math.round(o.v)}${a.suffix}`; } });
     return () => { t.kill(); };
   }, [i]);
 
@@ -52,11 +52,11 @@ export default function Recognition() {
               <p className="ctr c-mono">{String(i + 1).padStart(2, "0")} / {String(ACHIEVEMENTS.length).padStart(2, "0")} · Achievements</p>
             </div>
             <div className="reg">
-              <div className="rt c-mono"><span>Certifications</span><span>{filled} / {CERTS.length}</span></div>
-              {CERTS.map((c, k) => (
+              <div className="rt c-mono"><span>{REGISTER.title}</span><span>{filled} / {REGISTER.rows.length}</span></div>
+              {REGISTER.rows.map((c, k) => (
                 <div key={k} className={`row${k < filled ? " on" : ""}${k === filled - 1 ? " new" : ""}`}>
                   <span className="no">{String(k + 1).padStart(2, "0")}</span>
-                  <span className={`nm${c.name ? "" : " slot"}`}>{c.name || "Certification — add from resume"}</span>
+                  <span className="nm">{c.name}</span>
                   <span className="is">{c.issuer}</span>
                 </div>
               ))}

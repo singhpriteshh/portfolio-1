@@ -6,7 +6,7 @@ import { ABOUT, ME, WHY } from "@/lib/cine";
 import { pinSection, storyTrigger } from "@/lib/cine-scroll";
 import Curve from "./Curve";
 
-const STORY = 5;
+const STORY = 6.55;
 
 export default function Door() {
   const sec = useRef<HTMLElement>(null);
@@ -25,8 +25,11 @@ export default function Door() {
       const ah = Math.min(small ? vh * 0.62 : vh * 0.76, small ? 520 : 780);
       return { vw, vh, aw, ah, top: (vh - ah) / 2, side: (vw - aw) / 2, r: aw / 2 };
     };
-    const archClip = () => { const g = geo(); return `inset(${g.top}px ${g.side}px ${g.top}px ${g.side}px round ${g.r}px ${g.r}px 0px 0px)`; };
-    const fullClip = () => "inset(0px 0px 0px 0px round 0px 0px 0px 0px)";
+    // k = 0 → arch, k = 1 → full bleed. Tweened numerically (browsers shorten clip-path strings, which breaks string tweens).
+    const clipAt = (k: number) => { const g = geo(), f = 1 - k; return `inset(${g.top * f}px ${g.side * f}px ${g.top * f}px ${g.side * f}px round ${g.r * f}px ${g.r * f}px 0px 0px)`; };
+    const aboutK = { k: 0 }, panelK = { k: 1 };
+    const applyAbout = () => { const el = q(".about"); el.style.clipPath = clipAt(aboutK.k); };
+    const applyPanel = () => { const el = q(".panel"); el.style.clipPath = clipAt(panelK.k); };
 
     // thin lines from the arch to the four counters
     const drawLines = () => {
@@ -52,16 +55,17 @@ export default function Door() {
       gsap.set(".c-door .lines path", { strokeDashoffset: (_i, t: SVGPathElement) => Number(t.dataset.len || 0) });
       gsap.set(".c-door .arch-in", { opacity: 0 });
       gsap.set(".c-door .leaf", { opacity: 0, transformPerspective: 1500 });
-      gsap.set(".c-door .about", { opacity: 0, clipPath: archClip });
+      gsap.set(".c-door .about", { opacity: 0 }); applyAbout();
       gsap.set(".c-door .about-in", { scale: 0.62 });
-      gsap.set(".c-door .panel", { clipPath: fullClip });
+      applyPanel();
       gsap.set(".c-door .about-in .rv", { opacity: 0, y: 30 });
+      gsap.set(".c-door .peek", { opacity: 0, y: 24 });
 
       const tl = gsap.timeline({ defaults: { ease: "none" }, scrollTrigger: storyTrigger(root, STORY, { scrub: 0.6 }) });
 
       // 0 → 0.8  the full-bleed panel shrinks into a tall arch
       tl.to(".c-door .why-word", { opacity: 0, scale: 0.8, duration: 0.5 }, 0.1)
-        .to(".c-door .panel", { clipPath: archClip, duration: 0.8, ease: "power2.inOut" }, 0.15)
+        .to(panelK, { k: 0, duration: 0.8, ease: "power2.inOut", onUpdate: applyPanel }, 0.15)
         .to(".c-door .panel .grid", { opacity: 0, duration: 0.5 }, 0.2)
         .to(".c-door .arch-in", { opacity: 1, duration: 0.4 }, 0.7)
         // counters + lines
@@ -75,33 +79,37 @@ export default function Door() {
       });
 
       // 1.6  the arch becomes two door leaves
-      tl.to(".c-door .arch-in", { opacity: 0, duration: 0.2 }, 1.45)
-        .to(".c-door .hint", { opacity: 0, duration: 0.2 }, 1.45)
-        .set(".c-door .leaf", { opacity: 1 }, 1.6)
-        .set(".c-door .panel", { opacity: 0 }, 1.6)
-        .set(".c-door .about", { opacity: 1 }, 1.6)
+      tl.to(".c-door .arch-in", { opacity: 0, duration: 0.2 }, 2.95)
+        .to(".c-door .hint", { opacity: 0, duration: 0.2 }, 2.95)
+        .set(".c-door .leaf", { opacity: 1 }, 3.10)
+        .set(".c-door .panel", { opacity: 0 }, 3.10)
+        .set(".c-door .about", { opacity: 1 }, 3.10)
         // doors swing open
-        .to(".c-door .leaf.l", { rotateY: -108, filter: "brightness(.45)", duration: 0.9, ease: "power2.inOut" }, 1.7)
-        .to(".c-door .leaf.r", { rotateY: 108, filter: "brightness(.45)", duration: 0.9, ease: "power2.inOut" }, 1.7)
-        .to(".c-door .about-in", { scale: 0.78, duration: 0.9 }, 1.7)
+        .to(".c-door .leaf.l", { rotateY: -108, filter: "brightness(.45)", duration: 0.9, ease: "power2.inOut" }, 3.20)
+        .to(".c-door .leaf.r", { rotateY: 108, filter: "brightness(.45)", duration: 0.9, ease: "power2.inOut" }, 3.20)
+        .to(".c-door .about-in", { scale: 0.78, duration: 0.9 }, 3.20)
+        .to(".c-door .peek", { opacity: 1, y: 0, duration: 0.45, ease: "power2.out" }, 3.25)
         // camera walks through
-        .to(".c-door .cnt, .c-door .lines", { opacity: 0, duration: 0.3 }, 2.4)
-        .to(".c-door .rig", { scale: 5.2, duration: 0.9, ease: "power2.in" }, 2.55)
-        .to(".c-door .about", { clipPath: fullClip, duration: 0.9, ease: "power2.in" }, 2.55)
-        .to(".c-door .about-in", { scale: 1, duration: 0.9, ease: "power2.in" }, 2.55)
-        .to(".c-door .rig", { opacity: 0, duration: 0.2 }, 3.2)
+        .to(".c-door .leaf", { opacity: 0, duration: 0.25 }, 3.80)
+        .to(".c-door .cnt, .c-door .lines", { opacity: 0, duration: 0.3 }, 3.90)
+        .to(".c-door .rig", { scale: 5.2, duration: 0.9, ease: "power2.in" }, 4.05)
+        .to(aboutK, { k: 1, duration: 0.9, ease: "power2.in", onUpdate: applyAbout }, 4.05)
+        .to(".c-door .about-in", { scale: 1, duration: 0.9, ease: "power2.in" }, 4.05)
+        .to(".c-door .rig", { opacity: 0, duration: 0.2 }, 4.70)
+        .to(".c-door .peek", { opacity: 0, y: -16, duration: 0.3 }, 3.85)
         // about reveals
-        .to(".c-door .about-in .rv", { opacity: 1, y: 0, duration: 0.4, stagger: 0.08, ease: "power2.out" }, 3.0)
+        .to(".c-door .about-in .rv", { opacity: 1, y: 0, duration: 0.4, stagger: 0.08, ease: "power2.out" }, 4.50)
         // hold ~ 3.9 → 4.3, then the exit
-        .to(".c-door .about-in .rv", { opacity: 0, duration: 0.25 }, 4.25)
-        .to(".c-door .rig", { opacity: 1, duration: 0.1 }, 4.3)
-        .to(".c-door .rig", { scale: 1, duration: 0.5, ease: "power2.out" }, 4.3)
-        .to(".c-door .about", { clipPath: archClip, duration: 0.5, ease: "power2.out" }, 4.3)
-        .to(".c-door .about-in", { scale: 0.7, duration: 0.5 }, 4.3)
-        .to(".c-door .leaf.l", { rotateY: 0, filter: "brightness(1)", duration: 0.45, ease: "power2.inOut" }, 4.5)
-        .to(".c-door .leaf.r", { rotateY: 0, filter: "brightness(1)", duration: 0.45, ease: "power2.inOut" }, 4.5)
-        .to(".c-door .about", { opacity: 0, duration: 0.15 }, 4.85)
-        .to(".c-door .rig", { opacity: 0, duration: 0.15 }, 4.9);
+        .to(".c-door .about-in .rv", { opacity: 0, duration: 0.25 }, 5.75)
+        .to(".c-door .leaf", { opacity: 1, duration: 0.1 }, 5.80)
+        .to(".c-door .rig", { opacity: 1, duration: 0.1 }, 5.80)
+        .to(".c-door .rig", { scale: 1, duration: 0.5, ease: "power2.out" }, 5.80)
+        .to(aboutK, { k: 0, duration: 0.5, ease: "power2.out", onUpdate: applyAbout }, 5.80)
+        .to(".c-door .about-in", { scale: 0.7, duration: 0.5 }, 5.80)
+        .to(".c-door .leaf.l", { rotateY: 0, filter: "brightness(1)", duration: 0.45, ease: "power2.inOut" }, 6.00)
+        .to(".c-door .leaf.r", { rotateY: 0, filter: "brightness(1)", duration: 0.45, ease: "power2.inOut" }, 6.00)
+        .to(".c-door .about", { opacity: 0, duration: 0.15 }, 6.35)
+        .to(".c-door .rig", { opacity: 0, duration: 0.15 }, 6.40);
 
       pinSection("door", root, inner.current!, STORY);
     }, sec);
@@ -118,6 +126,10 @@ export default function Door() {
         <div className="c-scale">
           <div className="bg-ink" />
           <div className="about">
+            <div className="peek">
+              <p className="c-label">About me</p>
+              <h3>{ABOUT.statement[0]}<em>{ABOUT.statement[1]}</em>{ABOUT.statement[2]}</h3>
+            </div>
             <div className="about-in">
               <div className="rv" style={{ position: "relative" }}>
                 <div className="frame">

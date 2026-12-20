@@ -38,16 +38,19 @@ export default function Studio() {
     const ctx = gsap.context(() => {
       const films = gsap.utils.toArray<HTMLElement>(".c-studio .film");
       const N = films.length;
+      const ease = (x: number) => { const t = Math.min(1, Math.max(0, x)); return t * t * (3 - 2 * t); };
       const set = (progress: number) => {
-        const pos = -0.55 + progress * (N - 1 + 1.1); // film i sits at i - pos
+        // curved reel: each film dwells facing us, then the ring turns to the next
+        const raw = Math.min(N - 1, Math.max(0, progress * (N - 1)));
+        const i0 = Math.min(N - 2, Math.floor(raw));
+        const pos = N === 1 ? 0 : i0 + ease((raw - i0 - 0.22) / 0.56);
         const vw = window.innerWidth;
         const fw = vw < 860 ? vw * 0.84 : Math.min(vw * 0.64, window.innerHeight * 0.78, 980);
-        const gap = fw * (vw < 860 ? 0.85 : 0.8);
+        const gap = fw * 0.86;
         films.forEach((el, i) => {
-          const t = i - pos;
-          const c = gsap.utils.clamp(-1.4, 1.4, t);
+          const t = i - pos, c = gsap.utils.clamp(-1.4, 1.4, t);
           gsap.set(el, {
-            x: t * gap, rotateY: c * 52, z: -Math.abs(c) * 160, scale: 1 - Math.min(Math.abs(c), 1.2) * 0.1,
+            x: t * gap, rotateY: -c * 54, z: -Math.abs(c) * 40, scale: 1 - Math.min(Math.abs(c), 1.2) * 0.1, zIndex: 10 - Math.round(Math.abs(t) * 3),
             opacity: 1 - Math.min(Math.max(Math.abs(t) - 1.15, 0) * 2.2, 1), transformPerspective: 1400,
           });
         });

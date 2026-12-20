@@ -10,7 +10,8 @@ const C = 300, R = 236;
 const span = DIAL.to - DIAL.from;
 const ang = (when: number) => ((when - DIAL.from) / span) * 360; // degrees clockwise from 12 o'clock
 const A = MILESTONES.map((m) => ang(m.when));
-const pt = (deg: number, r: number) => [C + r * Math.sin((deg * Math.PI) / 180), C - r * Math.cos((deg * Math.PI) / 180)];
+const r2 = (n: number) => Math.round(n * 100) / 100; // rounded so server and browser render identical SVG numbers
+const pt = (deg: number, r: number) => [r2(C + r * Math.sin((deg * Math.PI) / 180)), r2(C - r * Math.cos((deg * Math.PI) / 180))];
 const smooth = (x: number) => { const t = Math.min(1, Math.max(0, x)); return t * t * (3 - 2 * t); };
 
 export default function Journey() {
