@@ -51,7 +51,8 @@ img { display: block; max-width: 100%; }
 .c-hero .shade { position: absolute; inset: 0; pointer-events: none; background:
   radial-gradient(ellipse 70% 75% at 56% 45%, rgba(7,8,12,0), rgba(7,8,12,.55) 85%),
   linear-gradient(to bottom, rgba(7,8,12,.35), transparent 18%, transparent 62%, rgba(7,8,12,.8)); }
-.c-hero .portrait { position: absolute; bottom: 0; left: 52%; transform: translateX(-50%); height: 84vh; width: auto; max-width: none; z-index: 3; pointer-events: none; }
+.c-hero .portrait { position: absolute; bottom: -7vh; left: 52%; transform: translateX(-50%); height: 98vh; width: auto; max-width: none; z-index: 3; pointer-events: none; }
+.c-hero .portrait:not(.soft) { -webkit-mask-image: linear-gradient(to right, transparent 0, #000 17%, #000 83%, transparent 100%), linear-gradient(to bottom, #000 0, #000 80%, transparent 100%); -webkit-mask-composite: source-in; mask-image: linear-gradient(to right, transparent 0, #000 17%, #000 83%, transparent 100%), linear-gradient(to bottom, #000 0, #000 80%, transparent 100%); mask-composite: intersect; }
 .c-hero .portrait.soft { -webkit-mask-image: radial-gradient(ellipse 56% 66% at 50% 48%, #000 40%, transparent 74%); mask-image: radial-gradient(ellipse 56% 66% at 50% 48%, #000 40%, transparent 74%); }
 .c-hero .left { position: absolute; z-index: 5; left: 7vw; top: 50%; transform: translateY(-50%); }
 .c-hero .hi { color: var(--dim); margin-bottom: 22px; }
@@ -98,13 +99,13 @@ img { display: block; max-width: 100%; }
 .c-door .lines path { fill: none; stroke: var(--b); stroke-width: 1.2; opacity: .7; }
 .c-door .hint { position: absolute; left: 0; right: 0; bottom: 4vh; text-align: center; z-index: 6; color: var(--dim); opacity: 0; }
 .c-door .about { position: absolute; inset: 0; background: var(--txt); color: var(--ink); opacity: 0; z-index: 1; }
-.c-door .about .peek { position: absolute; left: 50%; top: 54%; width: var(--aw); transform: translate(-50%, -50%); padding: 0 11%; text-align: center; color: var(--ink); z-index: 3; }
-.c-door .about .peek .c-label { justify-content: center; color: rgba(7,8,12,.55); margin: 0 0 22px; }
+.c-door .about .peek { position: absolute; left: 50%; top: 60%; width: var(--aw); transform: translate(-50%, -50%); padding: 0 8%; text-align: center; color: var(--ink); z-index: 3; }
+.c-door .about .peek .c-label { justify-content: center; white-space: nowrap; color: rgba(7,8,12,.55); margin: 0 0 22px; }
 .c-door .about .peek h3 { font-family: var(--serif); font-weight: 400; font-size: clamp(24px, 2.3vw, 36px); line-height: 1.12; letter-spacing: -.025em; margin: 0; text-wrap: balance; }
 .c-door .about .peek h3 em { font-style: italic; color: var(--b4); }
 .c-door .about-in { position: absolute; inset: 0; display: grid; grid-template-columns: .9fr 1.1fr; gap: 6vw; align-items: center; padding: 10vh 8vw; transform-origin: 50% 55%; }
 .c-door .frame { position: relative; justify-self: center; width: min(400px, 34vw); aspect-ratio: 3/4.2; border-radius: 999px 999px 22px 22px; overflow: hidden; background: linear-gradient(160deg, #8fbaf0, #4f88d8); }
-.c-door .frame img { width: 100%; height: 100%; object-fit: cover; object-position: 38% 0; }
+.c-door .frame img { width: 100%; height: 100%; object-fit: cover; object-position: 38% 0; transform: scale(1.5); transform-origin: 42% 0; }
 .c-door .frame-cap { position: absolute; left: 0; right: 0; bottom: -34px; text-align: center; color: rgba(7,8,12,.55); }
 .c-door .about .c-label { color: rgba(7,8,12,.55); margin-bottom: 26px; }
 .c-door .about h3 { font-family: var(--serif); font-weight: 400; font-size: clamp(34px, 4.4vw, 64px); line-height: 1.03; letter-spacing: -.03em; margin-bottom: 24px; }
@@ -307,7 +308,7 @@ img { display: block; max-width: 100%; }
 /* ---------- responsive ---------- */
 @media (max-width: 860px) {
   .c-bar { padding: 16px 18px; } .c-bar nav { display: none; }
-  .c-hero .portrait { height: 50vh; left: 50%; bottom: 9vh; }
+  .c-hero .portrait { height: 54vh; left: 50%; bottom: 8vh; }
   .c-hero .left { top: 22vh; transform: none; left: 6vw; right: 6vw; }
   .c-hero h1 { font-size: 44px; }
   .c-hero .quote { left: 6vw; right: 6vw; max-width: none; text-align: left; font-size: 17px; bottom: 4vh; }
@@ -386,7 +387,7 @@ img { display: block; max-width: 100%; }
 @media (max-width: 860px) {
   .c-bar .burger { display: block; }
   .c-bar .res { display: none; }
-  .c-hero .portrait { height: 46vh; bottom: 18vh; }
+  .c-hero .portrait { height: 50vh; bottom: 14vh; }
   .c-hero .left { top: 17vh; }
   .c-hero .quote { bottom: 4vh; }
   .c-recog .head h2 { font-size: clamp(28px, 8vw, 40px); }
@@ -409,3 +410,5 @@ img { display: block; max-width: 100%; }
   .c-door .about-in { padding-left: 12vw; padding-right: 12vw; }
   .c-core .proj { padding-left: 9vw; padding-right: 9vw; }
 }
+
+@media (min-width: 861px) and (max-width: 1280px) { .c-hero .portrait { left: 64%; height: 92vh; } }

@@ -1,5 +1,6 @@
 "use client";
 import { useLayoutEffect, useRef, useState } from "react";
+import { createPortal } from "react-dom";
 import gsap from "gsap";
 import { FILMS } from "@/lib/cine";
 import { pinSection, storyTrigger } from "@/lib/cine-scroll";
@@ -94,7 +95,7 @@ export default function Studio() {
           </div>
         </div>
       </div>
-      {open !== null && (
+      {open !== null && createPortal(
         <div className="c-light" role="dialog" aria-modal onClick={() => setOpen(null)}>
           <button className="c-mono" onClick={() => setOpen(null)}>Close ✕</button>
           <div className="box" onClick={(e) => e.stopPropagation()}>
@@ -108,7 +109,8 @@ export default function Studio() {
               </div>
             )}
           </div>
-        </div>
+        </div>,
+        document.body,
       )}
     </section>
   );
