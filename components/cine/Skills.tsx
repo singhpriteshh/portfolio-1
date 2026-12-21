@@ -45,7 +45,7 @@ export default function Skills() {
       canvas.width = W * dpr; canvas.height = H * dpr;
       const n = SKILLS.length;
       const r0 = Math.sqrt((0.4 * W * H) / (n * Math.PI)); // about half the area is balls
-      const r = Math.min(r0, 74);
+      const r = Math.min(r0, 74, W * 0.105);
       balls = SKILLS.map((s, i) => {
         const rr = r * (0.88 + ((i * 37) % 25) / 100);
         const fs = Math.min(rr * 0.4, (rr * 1.65) / Math.max(4, s.label.length * 0.56));

@@ -31,10 +31,13 @@ export default function Cinematic() {
   const [reduced, setReduced] = useState<boolean | null>(null);
   const lenis = useRef<Lenis | null>(null);
   const [splash, setSplash] = useState(true);
+  const [menu, setMenu] = useState(false);
   const jumpRef = useRef<(id: string) => void>(() => {});
 
   useEffect(() => {
-    setReduced(window.matchMedia("(prefers-reduced-motion: reduce)").matches);
+    // reduced motion, or a very short landscape screen (phone on its side) where the pinned scenes can't fit: show the plain page
+    const short = window.innerHeight < 480 && window.innerWidth > window.innerHeight;
+    setReduced(window.matchMedia("(prefers-reduced-motion: reduce)").matches || short);
   }, []);
 
   useLayoutEffect(() => {
@@ -75,8 +78,10 @@ export default function Cinematic() {
   }, [reduced]);
 
   const jump = (id: string) => {
+    setMenu(false);
     const l = lenis.current;
     if (!l) return;
+    l.start(); // scrolling is paused while the menu is open
     if (id === "contact") return l.scrollTo("#contact", { duration: 1.6 });
     const [pin, frac] = JUMP[id] ?? [];
     const p = pins[pin];
@@ -84,6 +89,12 @@ export default function Cinematic() {
     const vh = window.innerHeight;
     l.scrollTo(p.st.start + frac * p.story * vh, { duration: 1.8 });
   };
+
+  useEffect(() => {
+    const l = lenis.current;
+    if (!l || splash) return;
+    if (menu) l.stop(); else l.start();
+  }, [menu, splash]);
 
   useEffect(() => {
     jumpRef.current = jump;
@@ -106,8 +117,14 @@ export default function Cinematic() {
         <nav aria-label="Main">
           {MENU.map((m) => <button key={m.id} onClick={() => jump(m.id)}>{m.label}</button>)}
         </nav>
-        {ME.resume ? <a className="res" href={ME.resume} target="_blank" rel="noopener noreferrer">Resume ↗</a> : <span />}
+        {ME.resume ? <a className="res" href={ME.resume} target="_blank" rel="noopener noreferrer">Resume ↗</a> : <span className="res-gap" />}
+        <button className={`burger${menu ? " open" : ""}`} aria-label={menu ? "Close menu" : "Open menu"} aria-expanded={menu} onClick={() => setMenu((m) => !m)}><i /><i /></button>
       </header>
+      <div className={`c-menu${menu ? " open" : ""}`} aria-hidden={!menu}>
+        {MENU.map((m) => <button key={m.id} tabIndex={menu ? 0 : -1} onClick={() => jump(m.id)}>{m.label}</button>)}
+        {ME.resume && <a href={ME.resume} target="_blank" rel="noopener noreferrer">Resume ↗</a>}
+        <p className="c-mono">{ME.name}</p>
+      </div>
       <main>
         <Hero />
         <Door />

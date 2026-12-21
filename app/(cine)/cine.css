@@ -343,3 +343,69 @@ img { display: block; max-width: 100%; }
 .c-splash .sp-bar i { display: block; height: 100%; background: var(--b); transform-origin: 0 50%; }
 .c-splash .sp-pct { color: var(--b); margin-top: 14px; }
 .c-splash .sp-arc { position: absolute; left: 0; width: 100%; height: 18vh; top: calc(100% - 1px); display: block; }
+
+/* ---------- mobile menu ---------- */
+.c-bar .burger { display: none; width: 44px; height: 44px; margin-right: -10px; position: relative; }
+.c-bar .burger i { position: absolute; left: 11px; right: 11px; height: 1.5px; background: #fff; transition: transform .35s, top .35s, opacity .2s; }
+.c-bar .burger i:nth-child(1) { top: 17px; } .c-bar .burger i:nth-child(2) { top: 26px; }
+.c-bar .burger.open i:nth-child(1) { top: 21.5px; transform: rotate(45deg); }
+.c-bar .burger.open i:nth-child(2) { top: 21.5px; transform: rotate(-45deg); }
+.c-menu { position: fixed; inset: 0; z-index: 45; background: rgba(7,8,12,.97); display: flex; flex-direction: column; justify-content: center; padding: 0 9vw; gap: 4px; opacity: 0; pointer-events: none; transition: opacity .35s; }
+.c-menu.open { opacity: 1; pointer-events: auto; }
+.c-menu button, .c-menu a { text-align: left; font-family: var(--serif); font-size: clamp(34px, 9vw, 54px); letter-spacing: -.03em; line-height: 1.25; color: var(--txt); transform: translateY(14px); opacity: 0; transition: transform .5s, opacity .5s, color .2s; }
+.c-menu.open button, .c-menu.open a { transform: none; opacity: 1; }
+.c-menu button:nth-child(2), .c-menu.open a:nth-child(2) { transition-delay: .04s; } .c-menu button:nth-child(3) { transition-delay: .08s; } .c-menu button:nth-child(4) { transition-delay: .12s; } .c-menu button:nth-child(5) { transition-delay: .16s; } .c-menu button:nth-child(6) { transition-delay: .2s; }
+.c-menu button:hover, .c-menu a:hover { color: var(--b); }
+.c-menu .c-mono { position: absolute; left: 9vw; bottom: 6vh; color: var(--dim); }
+
+/* ---------- short laptop screens (width is fine, height is not) ---------- */
+@media (min-width: 861px) and (max-height: 720px) {
+  .c-door .about-in { padding: 11vh 7vw 4vh; gap: 4vw; }
+  .c-door .frame { width: min(400px, 30vw, 52vh); }
+  .c-door .about .c-label { margin-bottom: 14px; }
+  .c-door .about h3 { font-size: min(3.8vw, 7.2vh); margin-bottom: 14px; }
+  .c-door .about .para { font-size: 14px; line-height: 1.5; margin-bottom: 18px; }
+  .c-door .facts { gap: 10px 22px; } .c-door .facts .v { font-size: 16px; } .c-door .facts .k { margin-bottom: 3px; font-size: 10px; }
+  .c-door .cnt .n { font-size: clamp(38px, 11vh, 70px); }
+  .c-studio .head { top: 8vh; } .c-studio .cap { bottom: 4vh; } .c-studio .cap h3 { font-size: clamp(26px, 6.5vh, 44px); } .c-studio .cap p { margin-top: 6px; font-size: 14px; }
+  .c-core .top { top: 9vh; }
+  .c-core .proj { padding: 15vh 6vw 7vh; }
+  .c-core h2 { font-size: min(6vw, 11vh); margin-bottom: 10px; } .c-core .hook { margin-bottom: 16px; font-size: 18px; }
+  .c-core .beats { min-height: 96px; margin-bottom: 12px; } .c-core .beat p { font-size: 15px; } .c-core .dots { margin-bottom: 12px; } .c-core .stack { margin-bottom: 14px; }
+  .c-core .tabs { display: none; }
+  .c-skills .headline { top: 9vh; } .c-skills h2 { font-size: min(5.4vw, 11vh); margin: 10px 0; }
+  .c-journey .head { top: 8vh; } .c-journey h2 { font-size: min(4.6vw, 9vh); margin-top: 10px; }
+  .c-journey .dial { width: min(60vh, 44vw); margin-top: 8vh; } .c-journey .yr { font-size: min(10vw, 14vh); }
+  .c-journey .ms { margin-top: 6vh; min-height: 230px; } .c-journey .m h3 { font-size: clamp(26px, 6vh, 44px); }
+  .c-recog .head { top: 8vh; } .c-recog .wrap { padding: 22vh 6vw 5vh; } .c-recog .num { font-size: 26vh; }
+  .c-contact { padding-top: 12vh; }
+  .cc-form { gap: 10px; padding: 20px 26px; }
+}
+
+/* ---------- phones & small tablets: extra care ---------- */
+@media (max-width: 860px) {
+  .c-bar .burger { display: block; }
+  .c-bar .res { display: none; }
+  .c-hero .portrait { height: 46vh; bottom: 18vh; }
+  .c-hero .left { top: 17vh; }
+  .c-hero .quote { bottom: 4vh; }
+  .c-recog .head h2 { font-size: clamp(28px, 8vw, 40px); }
+  .c-recog .wrap { padding-top: 28vh; }
+  .c-recog .num { font-size: 15vh; }
+  .c-journey .dial { width: min(74vw, 38vh); }
+  .c-journey .head { top: 10vh; }
+  .c-door .about-in { overflow: hidden; }
+  .c-contact { padding-left: 6vw; padding-right: 6vw; }
+}
+@media (max-width: 380px) {
+  .c-hero h1 { font-size: 38px; }
+  .c-pill { font-size: 17px; padding-left: 20px; }
+  .c-label::after { width: 28px; }
+  .c-core h2 { font-size: 34px; }
+}
+/* big screens: keep text blocks from stretching */
+@media (min-width: 1700px) {
+  .c-hero .left { left: 9vw; }
+  .c-door .about-in { padding-left: 12vw; padding-right: 12vw; }
+  .c-core .proj { padding-left: 9vw; padding-right: 9vw; }
+}
